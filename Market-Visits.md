@@ -248,22 +248,35 @@ spST_AttendanceSummaryMonthly
 
 ## 10. Process Flow
 
-```
-Create Visit Plan
-        ↓
-System calculates distance
-        ↓
-Assign to Salesperson
-        ↓
-Execute visit (GPS captured)
-        ↓
-Check-in / Check-out recorded
-        ↓
-Attendance generated
-        ↓
-Visit summary updated
-        ↓
-Route sequence calculated
+## Process Flow
+
+```mermaid
+flowchart TD
+
+A[Create Market Visit Plan] --> B[System Calculates Distance<br/>Base → Customer]
+B --> C[Assign Plan to Salesperson]
+
+C --> D[Salesperson Starts Visit]
+D --> E[Open Visit Screen]
+
+E --> F[GPS Location Captured Automatically]
+F --> G[Check-in Time Recorded]
+
+G --> H[Perform Visit<br/>Sales Order / Feedback (Optional)]
+H --> I[Check-out Time Recorded]
+
+I --> J[Visit Saved]
+
+J --> K[Attendance Generated<br/>Present / Late / Absent]
+
+J --> L[Update Visit Summary<br/>Plan vs Actual]
+
+G --> M[Determine Actual Sequence<br/>Based on Check-in Time]
+
+L --> N[Supervisor Monitoring]
+M --> N
+
+N --> O[Monthly Attendance Summary]
 ```
 
 ---
