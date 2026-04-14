@@ -248,9 +248,6 @@ spST_AttendanceSummaryMonthly
 
 ## 10. Process Flow
 
-## Process Flow
-## Process Flow
-
 ```mermaid
 flowchart TD
 
