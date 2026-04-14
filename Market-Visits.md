@@ -249,29 +249,29 @@ spST_AttendanceSummaryMonthly
 ## 10. Process Flow
 
 ## Process Flow
+## Process Flow
 
 ```mermaid
 flowchart TD
 
-A[Create Market Visit Plan] --> B[System Calculates Distance<br/>Base → Customer]
+A[Create Market Visit Plan] --> B[Calculate Distance Base to Customer]
 B --> C[Assign Plan to Salesperson]
 
 C --> D[Salesperson Starts Visit]
 D --> E[Open Visit Screen]
 
-E --> F[GPS Location Captured Automatically]
-F --> G[Check-in Time Recorded]
+E --> F[Capture GPS Location]
+F --> G[Check In]
 
-G --> H[Perform Visit<br/>Sales Order / Feedback (Optional)]
-H --> I[Check-out Time Recorded]
+G --> H[Perform Visit Optional Sales Order or Feedback]
+H --> I[Check Out]
 
-I --> J[Visit Saved]
+I --> J[Save Visit]
 
-J --> K[Attendance Generated<br/>Present / Late / Absent]
+J --> K[Generate Attendance]
+J --> L[Update Visit Summary]
 
-J --> L[Update Visit Summary<br/>Plan vs Actual]
-
-G --> M[Determine Actual Sequence<br/>Based on Check-in Time]
+G --> M[Determine Actual Sequence by Check In Time]
 
 L --> N[Supervisor Monitoring]
 M --> N
