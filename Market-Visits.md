@@ -1,4 +1,3 @@
-# Market Visit Module – Inteacc ST
 
 ## 1. Overview
 
