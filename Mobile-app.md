@@ -144,12 +144,15 @@ The live map dashboard should separate these cases:
   within the online window, and live status is `ACTIVE`.
 - `Logged in offline`: logged in today, but current status is offline, failed,
   or older than the online window.
-- `Inactive > 1 hour`: logged in today and either status is `IDLE`, latest
-  request failed after the last location, or the update age is above the
-  inactive window.
+- `Inactive > configured inactive window`: logged in today and either status is
+  `IDLE`, latest request failed after the last location, or the update age is
+  above `GpsConfig.liveMapInactiveMinutes`.
 - `Has not logged in today`: not logged in today based on
   `mobileApiTokenIssuedAt`.
 - `Total`: all rows returned to the live map after the active-only filter.
+
+The inactive dashboard label must be built from
+`GpsConfig.liveMapInactiveMinutes`; do not hardcode "1 hour" in the UI.
 
 ## Screen-Off Rule
 
@@ -227,3 +230,4 @@ Known environment note:
   - Online is deep green.
   - Idle is gold.
   - Offline is deep red.
+
